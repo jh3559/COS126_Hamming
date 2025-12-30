@@ -1,0 +1,80 @@
+/******************************************************************************
+ *  Description:
+ *  Input:
+ *  Output:
+ ******************************************************************************/
+--------------------------------------------------------------------------------
+loc val  pseudocode (for the humans)      Java equivalent
+--------------------------------------------------------------------------------
+0C: 0001   constant 0x0001                (setting up comparison costants)
+0D: 0002   constant 0x0002                
+0E: 0003   constant 0x0003               
+0F: FFFF   constant 0xFFFF                
+
+10: 810C   R[1] <- M[0C]                  (loading comparison constants)
+11: 820D   R[2] <- M[0D]                  
+12: 830E   R[3] <- M[0E]                    
+13: 8F0F   R[F] <- M[0F]                 
+
+14: 88FF   read R[8]                      int m1 = fromHex(StdIn.readInt());       
+         
+15: 47F8   R[7] <- R[F] ^ R[8]           
+16: C740   if (R[7] == 0) goto 40         if (m1 == OXFFFF) {
+
+17: 89FF   read R[9]                      int m2 = fromHex(StdIn.readString());
+18: 8AFF   read R[A]                      int m3 = fromHex(StdIn.readString());
+19: 8BFF   read R[B]                      int m4 = fromHex(StdIn.readString());
+1A: 8CFF   read R[C]                      int p1 = fromHex(StdIn.readString());
+1B: 8DFF   read R[D]                      int p2 = fromHex(StdIn.readString());
+1C: 8EFF   read R[E]                      int p3 = fromHex(StdIn.readString());
+
+1D: 44C8   R[4] <- R[C] ^ R[8]            int c1 = p1 ^ m1 ^ m2 ^ m4;
+1E: 4449   R[4] <- R[4] ^ R[9]           
+1F: 444B   R[4] <- R[4] ^ R[B]           
+
+20: 45D8   R[5] <- R[D] ^ R[8]            int c2 = p2 ^ m1 ^ m3 ^ m4;
+21: 455A   R[5] <- R[5] ^ R[A]           
+22: 455B   R[5] <- R[5] ^ R[B]           
+
+23: 46E9   R[6] <- R[E] ^ R[9]            int c3 = p3 ^ m2 ^ m3 ^ m4;
+24: 466A   R[6] <- R[6] ^ R[A]             
+25: 466B   R[6] <- R[6] ^ R[B]           
+
+26: 1745   R[7] <- R[4] + R[5]            if (c1 + c2 + c3 == 3)
+27: 1776   R[7] <- R[7] + R[6]           
+28: 4773   R[7] <- R[7] ^ R[3]           
+29: C734   if (R[7] == 0) goto 34        
+
+2A: 1745   R[7] <- R[4] + R[5]            else if (c1 + c2 == 2)
+2B: 4772   R[7] <- R[7] ^ R[2]           
+2C: C736   if (R[7] == 0) goto 36        
+
+2D: 1746   R[7] <- R[4] + R[6]            else if (c1 + c3 == 2)
+2E: 4772   R[7] <- R[7] ^ R[2]           
+2F: C738   if (R[7] == 0) goto 38        
+
+30: 1756   R[7] <- R[5] + R[6]            else if (c2 + c3 == 2)
+31: 4772   R[7] <- R[7] ^ R[2]           
+32: C73A   if (R[7] == 0) goto 3A        
+33: F73B   R[7] <- PC; goto 3B           
+
+34: 4B1B   R[B] <- R[1] ^ R[B]            m4 = 1 ^ m4;
+35: F73B   R[7] <- PC; goto 3B           
+
+36: 4818   R[8] <- R[1] ^ R[8]            m1 = 1 ^ m1;
+37: F73B   R[7] <- PC; goto 3B           
+
+38: 4919   R[9] <- R[1] ^ R[9]            m2 = 1 ^ m2;
+39: F73B   R[7] <- PC; goto 3B           
+
+3A: 4A1A   R[A] <- R[1] ^ R[A]            m3 = 1 ^ m3;
+
+3B: 98FF   write R[8]                     StdOut.printf("04d\n%04d\n%04d\n%04d\n
+3C: 99FF   write R[9]                     ", m1, m2, m3, m4)
+3D: 9AFF   write R[A]                    
+3E: 9BFF   write R[B]                    
+
+3F: F714   R[7] <- PC; goto 14            while (!StdIn.isEmpty()) {
+
+40: 9FFF   write R[F]                     StdOut.printf("%04X\n", m1);
+41: 0000   halt                           break;

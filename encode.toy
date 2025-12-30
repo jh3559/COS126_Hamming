@@ -1,0 +1,45 @@
+/******************************************************************************
+ *  Description:
+ *  reading from stdin and storing in registers
+
+ 
+ *  Input: 
+ *  Output:
+ ******************************************************************************/
+--------------------------------------------------------------------------------
+loc val  pseudocode (for the humans)      Java equivalent
+--------------------------------------------------------------------------------
+
+0F: FFFF   constant 0xFFFF                
+10: 8F0F   R[F] <- M[0F]                 
+
+11: 8AFF   read R[A]                      int m1 = fromHex(StdIn.readInt());       
+         
+12: 44FA   R[4] <- R[F] ^ R[A]           
+13: C425   if (R[4] == 0) goto 25         if (m1 == OXFFFF) {
+
+14: 8BFF   read R[B]                      int m2 = fromHex(StdIn.readInt());
+15: 8CFF   read R[C]                      int m3 = fromHex(StdIn.readInt());
+16: 8DFF   read R[D]                      int m4 = fromHex(StdIn.readInt());
+
+17: 41AB   R[1] <- R[A] ^ R[B]            int p1 = m1 ^ m2 ^ m4;
+18: 411D   R[1] <- R[1] ^ R[D]           
+
+19: 42AC   R[2] <- R[A] ^ R[C]            int p2 = m1 ^ m3 ^ m4;
+1A: 422D   R[2] <- R[2] ^ R[D]           
+
+1B: 43BC   R[3] <- R[B] ^ R[C]            int p3 = m2 ^ m3 ^ m4;
+1C: 433D   R[3] <- R[3] ^ R[D]             
+
+1D: 9AFF   write R[A]                     StdOut.printf("04d\n%04d\n%04d\n%04
+1E: 9BFF   write R[B]                     d\n", m1, m2, m3, m4)
+1F: 9CFF   write R[C]                    
+20: 9DFF   write R[D]                    
+21: 91FF   write R[1]                     StdOut.printf("%04d\n%04d\n%04d\n",
+22: 92FF   write R[2]                     p1 ,p2, p3);
+23: 93FF   write R[3]                                
+
+24: C011   goto 11                        while (!StdIn.isEmpty()) {
+
+25: 9FFF   write R[F]                     StdOut.printf("%04X\n", m1);
+26: 0000   halt                           break;
